@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "write-prd": {
+      "source": "yonatangross/orchestkit",
+      "commit": "c89f85d0444e2b5e626741892d5812fd050acdb2",
+      "sourceType": "github",
+      "skillPath": "plugins/ork/skills/write-prd/SKILL.md",
+      "computedHash": "44a0ff68d02e9435e4ffe217de1db6624ccc32d3bc367fc76cf27c014e54682f"
+    }
+  }
+}

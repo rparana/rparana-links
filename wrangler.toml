@@ -1,0 +1,8 @@
+name = "rparana-links"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+[[kv_namespaces]]
+binding = "LINKS_KV"
+id = "local-links-kv"
+preview_id = "local-links-kv-preview"

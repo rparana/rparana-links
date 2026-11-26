@@ -4,5 +4,5 @@ pages_build_output_dir = "dist"
 
 [[kv_namespaces]]
 binding = "LINKS_KV"
-id = "local-links-kv"
+id = "b14a323d11ec4727b32990c82f10f0e3"
 preview_id = "local-links-kv-preview"

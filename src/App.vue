@@ -38,6 +38,10 @@ function showToast(message, type = 'success') {
   }, 4000);
 }
 
+const totalClicks = computed(() =>
+  links.value.reduce((sum, item) => sum + (item.clicks ?? 0), 0)
+);
+
 const filteredLinks = computed(() => {
   const q = searchQuery.value.trim().toLowerCase();
   if (!q) return links.value;
@@ -176,6 +180,9 @@ onMounted(() => {
             </h1>
             <span class="rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
               {{ links.length }} {{ links.length === 1 ? 'link' : 'links' }}
+            </span>
+            <span class="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+              {{ totalClicks }} {{ totalClicks === 1 ? 'clique' : 'cliques' }}
             </span>
           </div>
           <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -325,6 +332,9 @@ onMounted(() => {
                 >
                   /{{ item.slug }}
                 </a>
+                <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  {{ item.clicks ?? 0 }} {{ (item.clicks ?? 0) === 1 ? 'clique' : 'cliques' }}
+                </span>
               </div>
               <p
                 class="mt-0.5 truncate text-sm text-slate-500 dark:text-slate-400"

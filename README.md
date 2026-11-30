@@ -78,12 +78,17 @@ Lists all links stored in `LINKS_KV`, sorted alphabetically by `slug`.
 - **Response (`200 OK`):**
   ```json
   [
-    { "slug": "github", "url": "https://github.com/rparana" }
+    {
+      "slug": "github",
+      "url": "https://github.com/rparana",
+      "clicks": 12,
+      "createdAt": "2026-11-26T18:00:00.000Z"
+    }
   ]
   ```
 
 ### `POST /api/links`
-Creates or overwrites a short link.
+Creates or overwrites a short link (preserving existing `clicks` and `createdAt` on updates).
 
 - **Request Body:**
   ```json
@@ -95,7 +100,12 @@ Creates or overwrites a short link.
   - `url` must be a valid `http://` or `https://` URL; otherwise `400 Bad Request`.
 - **Response (`201 Created`):**
   ```json
-  { "slug": "github", "url": "https://github.com/rparana" }
+  {
+    "slug": "github",
+    "url": "https://github.com/rparana",
+    "clicks": 0,
+    "createdAt": "2026-11-26T18:00:00.000Z"
+  }
   ```
 
 ### `DELETE /api/links?slug=<slug>`
@@ -162,7 +172,7 @@ Once `npm run pages:dev` is running (typically on `http://localhost:8788`):
 
 ## Architecture Decision Records (ADRs)
 
-- [ADR 001: KV Schema Evolution and Asynchronous Click Counting](docs/adr/001-kv-schema-evolution-and-async-click-counting.md) *(Proposed)*
+- [ADR 001: KV Schema Evolution and Asynchronous Click Counting](docs/adr/001-kv-schema-evolution-and-async-click-counting.md) *(Implemented)*
 - [ADR 002: Temporary Links Support via Native Workers KV TTL](docs/adr/002-temporary-links-via-native-kv-ttl.md) *(Proposed)*
 - [ADR 003: Client-Side-Only QR Code Generation](docs/adr/003-client-side-qr-code-generation.md) *(Proposed)*
 

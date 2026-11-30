@@ -1,3 +1,5 @@
+import { parseLinkRecord } from '../_lib/kv-link.js';
+
 const RESERVED_SLUGS = new Set(['admin', 'api']);
 const SLUG_PATTERN = /^[a-z0-9-_]{1,64}$/;
 
@@ -72,10 +74,15 @@ export async function onRequestGet({ env }) {
   } while (cursor);
 
   const items = await Promise.all(
-    keys.map(async (key) => ({
-      slug: key.name,
-      url: (await env.LINKS_KV.get(key.name)) ?? '',
-    }))
+    keys.map(async (key) => {
+      const record = parseLinkRecord(await env.LINKS_KV.get(key.name));
+      return {
+        slug: key.name,
+        url: record?.url ?? '',
+        clicks: record?.clicks ?? 0,
+        createdAt: record?.createdAt ?? null,
+      };
+    })
   );
 
   items.sort((a, b) => a.slug.localeCompare(b.slug));
@@ -83,7 +90,8 @@ export async function onRequestGet({ env }) {
 }
 
 /**
- * POST /api/links — Creates or updates a link in LINKS_KV.
+ * POST /api/links — Creates or updates a link in LINKS_KV,
+ * preserving existing clicks and createdAt when updating an existing slug.
  */
 export async function onRequestPost({ request, env }) {
   let payload;
@@ -104,8 +112,15 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ error: urlCheck.error }, 400);
   }
 
-  await env.LINKS_KV.put(slug, urlCheck.url);
-  return jsonResponse({ slug, url: urlCheck.url }, 201);
+  const existing = parseLinkRecord(await env.LINKS_KV.get(slug));
+  const record = {
+    url: urlCheck.url,
+    clicks: existing ? existing.clicks : 0,
+    createdAt: existing?.createdAt ?? new Date().toISOString(),
+  };
+
+  await env.LINKS_KV.put(slug, JSON.stringify(record));
+  return jsonResponse({ slug, ...record }, 201);
 }
 
 /**

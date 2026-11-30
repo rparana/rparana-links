@@ -1,6 +1,6 @@
 # ADR 001: KV Schema Evolution and Asynchronous Click Counting
 
-- **Status:** Proposed
+- **Status:** Implemented
 - **Date:** 2026-11-26
 
 ## Context
